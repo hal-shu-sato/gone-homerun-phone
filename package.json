@@ -16,12 +16,12 @@
     "start": "next start"
   },
   "dependencies": {
-    "@serwist/next": "^9.5.12",
-    "bootstrap": "^5.3.8",
+    "@serwist/next": "^9.6.0",
+    "bootstrap": "^5.3.9",
     "next": "^16.3.1",
-    "react": "^19.2.8",
+    "react": "^19.3.1",
     "react-bootstrap": "^2.10.10",
-    "react-dom": "^19.2.8",
+    "react-dom": "^19.3.1",
     "react-use-audio-player": "^4.0.2"
   },
   "devDependencies": {
@@ -29,20 +29,20 @@
     "@eslint/js": "^9.39.5",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@types/bootstrap": "^5.2.11",
-    "@types/node": "^26.2.0",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
+    "@types/node": "^26.6.7",
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.3.1",
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
-    "lint-staged": "^17.3.0",
-    "npm-run-all2": "^9.0.3",
-    "prettier": "^3.9.6",
-    "prettier-plugin-packagejson": "^3.0.2",
-    "serwist": "^9.5.12",
+    "lint-staged": "^17.6.2",
+    "npm-run-all2": "^9.1.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-packagejson": "^3.1.0",
+    "serwist": "^9.6.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.67.0"
+    "typescript-eslint": "^8.74.0"
   },
   "packageManager": "pnpm@11.22.0"
 }
