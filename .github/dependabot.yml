@@ -10,11 +10,11 @@ updates:
     schedule:
       interval: 'daily'
     groups:
+      minor-and-patch:
+        update-types: ['minor', 'patch']
       # セキュリティ更新は minor/patch だけを 1 本にまとめる。major は個別 PR のまま
       security:
         applies-to: security-updates
-        update-types: ['minor', 'patch']
-      minor-and-patch:
         update-types: ['minor', 'patch']
       next:
         patterns:
