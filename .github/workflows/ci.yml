@@ -6,20 +6,6 @@ on:
   pull_request:
 
 jobs:
-  typecheck:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-        env:
-          HUSKY: 0
-      - run: pnpm lint:ts
-
   build:
     runs-on: ubuntu-latest
     steps:
@@ -33,3 +19,4 @@ jobs:
         env:
           HUSKY: 0
       - run: pnpm build
+      - run: pnpm lint:ts
