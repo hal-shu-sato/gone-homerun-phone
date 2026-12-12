@@ -45,7 +45,10 @@ const woodBuntSoundPath = 'wood/on-jin-bunt.mp3';
 
 export default function Game() {
   const [inPlay, setInPlay] = useState<boolean>(false);
+  // The ref guards the devicemotion listener (which must not see stale state);
+  // the state drives rendering, because refs cannot be read during render.
   const inFlight = useRef<boolean>(false);
+  const [flashing, setFlashing] = useState<boolean>(false);
   const [accelerationHistory, setAccelerationHistory] = useState<number[]>([]);
   const [flashColor, setFlashColor] = useState<string>('#ff0000');
   const [judge, setJudge] = useState<string>('');
@@ -63,6 +66,7 @@ export default function Game() {
 
   const handleEnd = useCallback(() => {
     inFlight.current = false;
+    setFlashing(false);
   }, []);
 
   useEffect(() => {
@@ -145,6 +149,7 @@ export default function Game() {
       if (totalAcceleration < BUNT_THRESHOLD) return;
 
       inFlight.current = true;
+      setFlashing(true);
       // For Android
       if (typeof window.navigator.vibrate === 'function')
         window.navigator.vibrate(200);
@@ -209,7 +214,7 @@ export default function Game() {
     setInPlay(false);
   }, [inPlay, envAudioPlayer]);
 
-  if (inFlight.current) {
+  if (flashing) {
     return (
       <div
         className={styles.flash}
@@ -255,7 +260,7 @@ export default function Game() {
           <h2>Debugging</h2>
           <ul>
             <li>inPlay: {inPlay.toString()}</li>
-            <li>inFlight: {inFlight.current.toString()}</li>
+            <li>inFlight: {flashing.toString()}</li>
             <li>flashColor: {flashColor}</li>
             <li>judge: {judge}</li>
             <li>batMaterial: {batMaterial}</li>
