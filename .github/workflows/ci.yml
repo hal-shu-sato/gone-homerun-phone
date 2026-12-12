@@ -6,6 +6,23 @@ on:
   pull_request:
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        env:
+          HUSKY: 0
+      # next-env.d.ts is gitignored; without it the image import in page.tsx
+      # is untyped and tsc / eslint fail. `next build` writes it, but lint runs in its own job.
+      - run: pnpm exec next typegen
+      - run: pnpm lint
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -19,4 +36,3 @@ jobs:
         env:
           HUSKY: 0
       - run: pnpm build
-      - run: pnpm lint:ts
